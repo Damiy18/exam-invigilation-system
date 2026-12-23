@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:8088}
+  error:
+    include-message: never
+
+spring:
+  application:
+    name: invigilation-system
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/invigilation_db?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      encoding: UTF-8
+  jackson:
+    time-zone: Asia/Shanghai
+    default-property-inclusion: always
+  web:
+    resources:
+      cache:
+        period: 0
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+logging:
+  level:
+    root: info
+    com.example.invigilation: info
+

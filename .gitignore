@@ -1,0 +1,20 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+backend/src/main/resources/static/
+
+# Local runtime data
+.runtime/
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+*.iml
